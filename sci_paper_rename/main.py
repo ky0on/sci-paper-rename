@@ -543,14 +543,17 @@ def rename_target_file(src_dir, filename):
         if os.path.abspath(fullpath_filename).endswith(".pdf"):
             found_title = search_candidate_title(src_dir, filename)
             if found_title is not None:
-                renamed = do_rename(fullpath_filename, src_dir + "/" + found_title)
-                if renamed:
-                    move_file(
-                        src_dir + "/" + found_title,
-                        src_dir + "/auto_renamed_pdf",
-                        found_title,
-                    )
-                    return True
+                # new_filename = src_dir + "/" + found_title
+                new_filename = found_title
+                logger.debug("New filename: " + new_filename)
+                renamed = do_rename(fullpath_filename, new_filename)
+                # if renamed:
+                #     move_file(
+                #         src_dir + "/" + found_title,
+                #         src_dir + "/auto_renamed_pdf",
+                #         found_title,
+                #     )
+                return True
         else:
             logger.debug("File is not a pdf!")
             return False
