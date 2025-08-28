@@ -1,3 +1,5 @@
+*.pdf
+
 .git
 __pycache__/
 bkp/
